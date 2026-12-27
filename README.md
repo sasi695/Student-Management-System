@@ -48,8 +48,6 @@ SQLite is used to store student information:
 - Student login functionality
 
 
-## Project Screenshot
-
 ![Student Management System](project-screenshot.png)
 
 
