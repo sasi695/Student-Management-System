@@ -1,22 +1,25 @@
 
 # Student Management System
 
-A menu-driven application developed using Python and SQLite to manage student records efficiently.
+A Python-based Student Management System that uses SQLite to store and manage student records.
 
 ## Features
-- Add new student records
-- View all student records
+- Add student records
+- View all students
 - Search students by ID
 - Update student details
 - Delete student records
+- Input validation for student details
+- Prevent empty names and course fields
+- Validate positive numeric ages
 
 ## Technologies Used
-- Python
+- Python 3
 - SQLite
 - SQL
 
 ## Database
-SQLite database is used to store student information, including:
+SQLite is used to store student information:
 - Student ID
 - Student Name
 - Age
@@ -24,20 +27,23 @@ SQLite database is used to store student information, including:
 
 ## How to Run
 1. Install Python.
-2. Download or clone this repository.
+2. Download this repository.
 3. Open the project folder in VS Code.
-4. Run the following command:
+4. Open the terminal.
+5. Run:
 
    python main.py
 
-## Learning Outcomes
-- Python programming
-- Database connectivity
-- SQL CRUD operations
-- Functions and conditional statements
+## Concepts Used
+- Python functions
+- Conditional statements
+- Loops
 - User input handling
+- SQLite database connectivity
+- SQL CRUD operations
 
 ## Future Enhancements
 - Graphical User Interface
-- Student login system
-- Export student records
+- Export student records to CSV
+- Student login functionality
+
