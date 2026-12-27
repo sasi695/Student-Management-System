@@ -47,3 +47,9 @@ SQLite is used to store student information:
 - Export student records to CSV
 - Student login functionality
 
+
+## Project Screenshot
+
+![Student Management System](project-screenshot.png)
+
+
