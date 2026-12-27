@@ -17,17 +17,38 @@ CREATE TABLE IF NOT EXISTS students (
 conn.commit()
 
 
+def get_valid_age():
+    while True:
+        age = input("Enter student age: ")
+
+        if age.isdigit() and int(age) > 0:
+            return int(age)
+
+        print("Invalid age! Please enter a positive number.")
+
+
 def add_student():
-    name = input("Enter student name: ")
-    age = int(input("Enter student age: "))
-    course = input("Enter student course: ")
+    name = input("Enter student name: ").strip()
+
+    if not name:
+        print("Name cannot be empty!")
+        return
+
+    age = get_valid_age()
+    course = input("Enter student course: ").strip()
+
+    if not course:
+        print("Course cannot be empty!")
+        return
 
     cursor.execute(
         "INSERT INTO students (name, age, course) VALUES (?, ?, ?)",
         (name, age, course)
     )
     conn.commit()
+
     print("Student added successfully!")
+
 
 
 def view_students():
@@ -63,6 +84,7 @@ def delete_student():
         print("Student not found.")
 
 
+
 def update_student():
     student_id = input("Enter student ID to update: ")
 
@@ -70,9 +92,18 @@ def update_student():
     student = cursor.fetchone()
 
     if student:
-        name = input("Enter new name: ")
-        age = int(input("Enter new age: "))
-        course = input("Enter new course: ")
+        name = input("Enter new name: ").strip()
+
+        if not name:
+            print("Name cannot be empty!")
+            return
+
+        age = get_valid_age()
+        course = input("Enter new course: ").strip()
+
+        if not course:
+            print("Course cannot be empty!")
+            return
 
         cursor.execute("""
             UPDATE students
